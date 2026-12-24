@@ -1,0 +1,4 @@
+Contact: mailto:privateworks.dev@gmail.com
+Expires: 2027-12-24T18:02:10Z
+Preferred-Languages: de, en
+Canonical: https://privateworks.dev/.well-known/security.txt

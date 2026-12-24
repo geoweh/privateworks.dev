@@ -1,0 +1,65 @@
+/* Website privateworks.dev – eine Stildatei für alle Seiten (außer dem Handbuch, das seinen eigenen Stil mitbringt).
+   Keine Schriften von außen: Systemschrift. Hell und dunkel nach Einstellung des Geräts. */
+:root {
+  --bg: #fbfbfa; --ink: #1c2421; --mute: #56605c; --line: #dfe3e1; --link: #046b4e;
+  --band: #e8eef4; --band-ink: #1e3346;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816; --ink: #e8ece9; --mute: #a9b3ae; --line: #2f3633; --link: #7fd4b5;
+    --band: #1f2a35; --band-ink: #d6e3ef;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--link); text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 42rem; margin: 0 auto; padding: 0 1.1rem; }
+
+.vorab {
+  margin: 0; padding: .55rem 1.1rem; text-align: center;
+  background: var(--band); color: var(--band-ink); font-size: .95rem; line-height: 1.45;
+  border-bottom: 1px solid var(--line);
+}
+
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.2rem; padding-top: .8rem; padding-bottom: .8rem; }
+.marke { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+nav a { display: inline-block; padding: .55rem .1rem; min-height: 44px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+
+main { padding-top: 1.2rem; padding-bottom: 2rem; }
+h1 { font-size: 1.85rem; line-height: 1.2; margin: 1rem 0 .8rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 1.8rem 0 .5rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.3rem; }
+li { margin: .35rem 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0 1rem; }
+.sprache { color: var(--mute); font-size: .95rem; margin: 0; }
+
+footer { border-top: 1px solid var(--line); color: var(--mute); font-size: .95rem; }
+footer .wrap { padding-top: 1rem; padding-bottom: 2rem; }
+footer a { display: inline-block; padding: .55rem 0; }
+
+/* Interne Seiten (Passwort, entschlüsselter Inhalt) */
+.pw-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.pw-zeile label { width: 100%; font-weight: 600; }
+.pw-zeile input { flex: 1 1 12rem; min-height: 48px; padding: .5rem .75rem; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--mute); border-radius: 10px; }
+.pw-zeile button { min-height: 48px; padding: .5rem 1.2rem; font: inherit; font-weight: 600; color: #fff; background: var(--link); border: 0; border-radius: 10px; cursor: pointer; }
+.pw-zeile button:disabled { opacity: .6; }
+#meldung { min-height: 1.6em; color: var(--mute); }
+.intern:focus { outline: none; }
+.intern h3 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+.tabelle { overflow-x: auto; margin: 0 0 1rem; }
+.tabelle table { border-collapse: collapse; width: 100%; font-size: 1rem; table-layout: fixed; }
+.tabelle th, .tabelle td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); hyphens: auto; overflow-wrap: break-word; }
+.tabelle th { font-weight: 700; }
+/* Tabellen mit vielen Spalten: volle Breite, am Handy waagrecht wischen statt Zahlen zu trennen */
+.tabelle.breit table { table-layout: auto; min-width: 44rem; }
+.tabelle.breit th, .tabelle.breit td { hyphens: manual; overflow-wrap: normal; }
+.tabelle.breit { border-right: 1px solid var(--line); }
