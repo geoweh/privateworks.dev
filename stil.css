@@ -1,0 +1,62 @@
+/* Website privateworks.dev – eine Stildatei für alle Seiten. Keine Schriften von außen: Systemschrift.
+   Hell und dunkel nach Einstellung des Geräts. */
+:root {
+  --bg: #fbfbfa; --ink: #1c2421; --mute: #56605c; --line: #dfe3e1; --link: #046b4e;
+  --band: #e8eef4; --band-ink: #1e3346;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141816; --ink: #e8ece9; --mute: #a9b3ae; --line: #2f3633; --link: #7fd4b5;
+    --band: #1f2a35; --band-ink: #d6e3ef;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--link); text-underline-offset: .15em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+.wrap { max-width: 42rem; margin: 0 auto; padding: 0 1.1rem; }
+
+.vorab {
+  margin: 0; padding: .55rem 1.1rem; text-align: center;
+  background: var(--band); color: var(--band-ink); font-size: .95rem; line-height: 1.45;
+  border-bottom: 1px solid var(--line);
+}
+
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.2rem; padding-top: .8rem; padding-bottom: .8rem; }
+.marke { font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+nav a { display: inline-block; padding: .55rem .1rem; min-height: 44px; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+
+main { padding-top: 1.2rem; padding-bottom: 2rem; }
+h1 { font-size: 1.85rem; line-height: 1.2; margin: 1rem 0 .8rem; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 1.8rem 0 .5rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.3rem; }
+li { margin: .35rem 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0 1rem; }
+.sprache { color: var(--mute); font-size: .95rem; margin: 0; }
+
+footer { border-top: 1px solid var(--line); color: var(--mute); font-size: .95rem; }
+footer .wrap { padding-top: 1rem; padding-bottom: 2rem; }
+footer a { display: inline-block; padding: .55rem 0; }
+
+/* Showcase: eine Karte je Projekt */
+.projekte { list-style: none; padding: 0; margin: 1.4rem 0; display: grid; gap: 1.1rem; }
+.projekt { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.projekt img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.projekt-text { padding: 1rem 1.1rem 1.1rem; }
+.projekt h2 { margin: 0 0 .15rem; }
+.projekt p { margin: 0 0 .8rem; }
+.projekt .art { color: var(--mute); font-size: .95rem; margin-bottom: .6rem; }
+.knopf {
+  display: inline-block; min-height: 48px; padding: .6rem 1.2rem; border-radius: 10px;
+  background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none;
+}
+.knopf:focus-visible { border-radius: 10px; }
+.projekt-bild { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }

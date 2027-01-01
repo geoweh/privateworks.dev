@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Schwingfest</title>
+<meta name="claude:search" content="Schwingen-Spiel im Comic-Stil (Schweizer Hosenlupf, Swiss wrestling) fürs Handy: acht Figuren zur Wahl, im Sägemehlring vor Alpen und vollen Tribünen drücken, ziehen und im richtigen Moment Kurz, Hüfter, Brienzer oder Übersprung ansetzen. Karriere vom Dorfschwinget bis zum Eidgenössischen mit Training, Kranz, Tracht und Siegergesten.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a1013">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Schwingfest">
+</head><body class="poster">
+<canvas id="dots" aria-hidden="true"></canvas>
+<canvas id="gl" aria-label="Schwingplatz mit zwei Schwingern"></canvas>
+<div id="bars"><i></i><i></i></div>
+<div id="ui">
+  <header id="ttl" hidden><h1></h1><p></p></header>
+  <div id="hud" hidden>
+    <div class="top">
+      <div class="nm me"><b id="nMe">Du</b><div class="kr"><i id="kr"></i></div></div>
+      <div class="clock"><small id="gang">1. Gang</small><b id="time">0:40</b></div>
+      <div class="nm op"><b id="nOp">Gegner</b><span id="dots2"></span></div>
+      <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+    <div class="tug" id="tug"><i class="fill" id="fill"></i><i class="knob" id="knob"></i></div>
+    <div id="state" data-c=""><span></span></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div id="boom" aria-hidden="true"><b></b></div>
+  <div id="ctrl" hidden>
+    <div id="qte" hidden><div class="ql"><b id="qlab"></b><span class="pips" id="pips"></span></div><div class="track"><i class="zone" id="qz"></i><i class="core" id="qc"></i><i class="fillb" id="qf"></i><i class="mark" id="qm"></i></div></div>
+    <div class="moves" id="moves"></div>
+    <div class="acts"><button id="pull"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Ziehen</button><button id="push">Drücken<svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7M20 12H4"/></svg></button></div>
+    <div class="two" id="two" hidden><button id="tl" aria-label="Links"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="tr" aria-label="Rechts"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+    <button id="now" hidden>Jetzt!</button>
+  </div>
+  <button id="skip" hidden>Wiederholung überspringen</button>
+  <main id="panel" hidden></main>
+</div>
+<div id="load"><h1>Schwingfest</h1><p id="lt">Sägemehl wird ausgestreut</p><div class="lb"><i id="lb"></i></div></div>
+<script type="module" src="src/game.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+</body></html>
